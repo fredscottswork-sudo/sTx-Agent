@@ -1,0 +1,22 @@
+{
+  "as_of": "2026-12-15",
+  "operator": "betpawa",
+  "evidence_class": "no_live_capture",
+  "requests_sent": 0,
+  "captured_urls": [],
+  "captured_payload_shapes": [],
+  "verified_source_rounds": 0,
+  "research": {
+    "A": {"status": "NOT_TESTED", "current_seed_exposure": null, "next_seed_exposure": null, "deterministic": false},
+    "B": {"status": "NO_VERIFIED_SOURCE_DATA", "reused_seeds": null, "forward_links": null, "reverse_links": null},
+    "C": {"status": "NO_VERIFIED_SOURCE_DATA", "effective_seed_entropy_bits": null},
+    "D": {"status": "NOT_TESTED", "observed_rate_limit": null, "observed_bot_check": null}
+  },
+  "tier3": "INFORMATIONAL_ONLY",
+  "tier_promotion": "NONE",
+  "persistent_worker_hosted": false,
+  "live_history_recipe": null,
+  "authenticated_storage_state_supported": false,
+  "commitment_ocr_implemented": false,
+  "input_claims_independently_verified": false
+}
