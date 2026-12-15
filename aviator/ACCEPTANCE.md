@@ -40,3 +40,7 @@ acceptance evidence. Date: 2026-12-15.
   uses configured rates; hidden vendor charges require provider-side billing limits.
 - No paid plan upgrade, unrelated-project deletion, credential invention or visibility
   change was used to bypass a platform restriction.
+
+The deployed WASM-gated Edge worker returned 30/30 HTTP 200 idle responses in the
+one-minute operational check after replacing a failed remote-module import with the
+integrity-checked typed ABI loader. No real rounds were inserted by that check.
