@@ -7,7 +7,7 @@ An isolated Next.js 15 application in `aviator/`, preserving the existing STX ag
 3. **Forecasts:** full survival curve; deterministic requires complete input and validated pre-round provenance, not just a seed or a chain pattern. Client-seed knowledge alone leaves the uniform-server distribution unchanged. Tier 4 disabled until strict chronological validation.
 4. **Execution:** bounded Supabase ingestion invocations, external endpoints explicitly allowlisted, active expiring sessions only. Realtime broadcasts tenant-filtered round inserts. Persistent WebSocket / browser collectors require separately hosted workers; Edge invocations are not durable browser runtimes.
 5. **Backtests:** offline Python 3.12, chronological folds, minimum 25k verified training + 5k out-of-sample; config and git SHA persisted. Baseline losses are shown, not hidden. No synthetic rounds count toward coverage.
-6. **Secrets:** pgsodium vault migration is a separate deployment gate; fail closed if extension unavailable. No plaintext fallback.
+6. **Secrets:** pgsodium vault migration is applied to development; fail closed if extension unavailable. No plaintext fallback.
 7. **Delivery:** current Arena branch only. Preview first. Main merge and v1.0.0 require passing acceptance gates; incomplete capabilities remain explicitly blocked rather than a false production release.
 
 ## Intentional corrections

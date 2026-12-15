@@ -1,0 +1,10 @@
+import {it,expect} from 'vitest';
+import {Budget,orchestrate,type Candidate,type Answer} from '../src/lib/domain/orchestration';
+const candidates:Candidate[]=[{id:'a',inputRate:1,outputRate:2},{id:'b',inputRate:1,outputRate:2},{id:'c',inputRate:1,outputRate:2}];
+const answer:Answer={answer:'Baseline only',vote:'skip',inputTokens:20,outputTokens:20};
+it('single falls back after provider failure',async()=>{const r=await orchestrate({mode:'single',candidates,prompt:'test',budget:new Budget(5000,1),complete:async c=>{if(c.id==='a')throw new Error('Offline');return answer}});expect(r.status).toBe('completed');expect(r.transcript).toHaveLength(2);expect(r.transcript[0].error).toBe('Offline')});
+it('parallel reservations never exceed caps',async()=>{let calls=0;const r=await orchestrate({mode:'ensemble',candidates,prompt:'test',budget:new Budget(2000,1),complete:async()=>{calls++;return answer}});expect(r.tokensReserved).toBeLessThanOrEqual(2000);expect(calls).toBeLessThanOrEqual(2)});
+it('dollar cutoff stops before making any request',async()=>{let calls=0;const r=await orchestrate({mode:'cascade',candidates,prompt:'test',budget:new Budget(5000,.000001),complete:async()=>{calls++;return answer}});expect(calls).toBe(0);expect(r.status).toBe('blocked')});
+it('debate requires two providers and a judge',async()=>{await expect(orchestrate({mode:'debate',candidates:[candidates[0]],prompt:'test',budget:new Budget(5000,1),complete:async()=>answer})).rejects.toThrow('Debate requires')});
+it('judge receives opposing answers',async()=>{const r=await orchestrate({mode:'debate',candidates,judge:candidates[2],prompt:'test',budget:new Budget(10000,1),complete:async()=>answer});expect(r.transcript).toHaveLength(3);expect(r.transcript[2].prompt).toContain('untrusted data');expect(r.status).toBe('completed')});
+it('rejects invalid pricing and budget',()=>{expect(()=>new Budget(NaN,1)).toThrow();expect(()=>new Budget(1000,1).reserve({...candidates[0],inputRate:0},'x',100)).toThrow()});

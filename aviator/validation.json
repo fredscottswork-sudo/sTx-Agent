@@ -1,0 +1,9 @@
+{
+  "measuredAt": "2026-12-15T15:27:15.382Z",
+  "url": "http://127.0.0.1:3000/dashboard",
+  "environment": "local production build",
+  "performance": 0.99,
+  "accessibility": 1,
+  "lighthouseVersion": "13.8.0",
+  "notDeployedPreview": true
+}

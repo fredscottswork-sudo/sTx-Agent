@@ -1,10 +1,11 @@
+import {sameOrigin} from '@/lib/server/origin';
 import {createClient} from '@supabase/supabase-js';
 import {z} from 'zod';
 import {serverDb} from '@/lib/supabase/server';
 import {providerSchema,providerTestRequest} from '@/lib/server/providers';
 export async function POST(req:Request){
  // Never allow cross-origin credentialed writes / credential probes.
- if(req.headers.get('origin')!==new URL(req.url).origin)return Response.json({error:'Invalid origin'},{status:403});
+ if(!sameOrigin(req))return Response.json({error:'Invalid origin'},{status:403});
  const db=await serverDb();if(!db)return Response.json({error:'Database not configured'},{status:503});
  const {data:{user}}=await db.auth.getUser();if(!user)return Response.json({error:'Authentication required'},{status:401});
  const body=z.object({provider_id:z.string().uuid()}).safeParse(await req.json().catch(()=>null));if(!body.success)return Response.json({error:'Invalid request'},{status:400});

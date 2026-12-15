@@ -39,3 +39,10 @@ describe('forecast and risk',()=>{
     const alerts=await analyzeSeeds(rows);expect(alerts.find(x=>x.kind==='FORWARD_HASH_CHAIN')?.deterministic).toBe(false);expect(alerts.some(x=>x.kind==='SEED_REUSE')).toBe(true);
   });
 });
+it('flat stakes are absolute units and fraction stakes scale with balance',()=>{
+ const f=deterministic(2,'verified input');expect(stake('r',f,'aggressive','flat',10,2000).stake_fraction).toBe(.005);expect(stake('r',f,'aggressive','fixed-fraction',.02,2000).stake_fraction).toBe(.02);
+});
+it('zero bankroll emits SKIP and cashout grids are respected',()=>{
+ const f=deterministic(2,'verified input');expect(stake('r',f,'balanced','kelly',.01,0).skip).toBe(true);expect(stake('r',f,'balanced','kelly',.01,1000,[1.5]).cashout).toBe(1.5);
+});
+it('a Tier 4 baseline label cannot authorize a model',()=>expect(stake('r',{...deterministic(2,'test'),tier:4,confidence:'BASELINE'},'balanced').skip).toBe(true));

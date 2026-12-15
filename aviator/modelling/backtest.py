@@ -29,7 +29,7 @@ class Round:
     gap_ms: int | None = None
 
 
-def load_verified(path: Path) -> tuple[list[Round], dict[str, float | int]]:
+def load_verified(path: Path) -> tuple[list[Round], dict[str, object]]:
     """Recompute SHA-256/SHA-512 from source evidence; don't trust verified=True."""
     records = json.loads(path.read_text())
     if not isinstance(records, list):
@@ -67,7 +67,7 @@ def load_verified(path: Path) -> tuple[list[Round], dict[str, float | int]]:
     variants = {r['variant'] for r in records}
     if len(operators) > 1 or len(variants) > 1:
         raise ValueError('Each configuration must use a single operator and variant')
-    return valid, {'coverage': len(valid), 'duplicates': duplicates, 'mismatches': mismatches,
+    return valid, {'variant': next(iter(variants),None), 'coverage': len(valid), 'duplicates': duplicates, 'mismatches': mismatches,
                    'mismatch_rate': mismatches / len(seen) if seen else 0,
                    'gaps_over_10s': gaps, 'missing_gap_metadata': sum(r.gap_ms is None for r in valid)}
 
@@ -99,13 +99,21 @@ def walk_forward(rounds: list[Round], retention: float = .97) -> tuple[list[floa
     fold_metadata = []
     for training, testing in splits(len(rounds)):
         history = [rounds[i].crash for i in training]
-        # PROVISIONAL empirical hazard candidate. No transformer/GBDT claims.
-        candidate = posterior(history, retention)
-        theoretical = [retention/t for t in TARGETS]
+        tier0 = posterior(history, retention)
+        # PROVISIONAL decile-state transition model, fitted ONLY on this fold's
+        # training observations. Uniform prior prevents empty-state certainty.
+        boundaries = statistics.quantiles(history,n=10,method='inclusive')
+        def state(crash): return sum(crash > b for b in boundaries)
+        bins = [[] for _ in range(10)]
+        for previous, following in zip(history[:-1],history[1:],strict=True):
+            bins[state(previous)].append(following)
+        curves = [posterior(bucket,retention) for bucket in bins]
         for i in testing:
             observed.append(rounds[i].crash)
-            baseline_curves.append(theoretical)
-            residual_curves.append(candidate)
+            baseline_curves.append(tier0)
+            # Previous observed test outcome is available at prediction time;
+            # current/future outcomes are NEVER features.
+            residual_curves.append(curves[state(rounds[i-1].crash)])
         fold_metadata.append({'train_end_exclusive': training.stop, 'test_start': testing.start, 'test_end_exclusive': testing.stop})
     candidate_score = brier(residual_curves, observed)
     baseline_score = brier(baseline_curves, observed)
@@ -176,6 +184,8 @@ def main():
     parser.add_argument('--variant', choices=['spribe','studio'], default='spribe')
     args = parser.parse_args()
     rounds, coverage = load_verified(args.input)
+    if coverage['variant'] != args.variant:
+        raise ValueError('Requested variant disagrees with the verified dataset')
     observed, model = walk_forward(rounds, .97 if args.variant=='spribe' else .96)
     results = [evaluate(observed,1.5,.01,'Flat 1.5x'), evaluate(observed,2,.01,'Flat 2x'), evaluate(observed,2,.01,'Random stake',True)]
     for target in map(float,args.targets.split(',')):
