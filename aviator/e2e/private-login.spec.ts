@@ -1,0 +1,11 @@
+import {test,expect} from '@playwright/test';
+test('no-email account creation requires acknowledgement, saves credentials before sign-in',async({page})=>{
+ const id=`stx-${'a'.repeat(24)}`;let calls=0;
+ await page.route('**/api/auth/private-account',async route=>{calls++;expect(route.request().method()).toBe('POST');expect(route.request().postDataJSON()).toEqual({acknowledge_no_recovery:true});await route.fulfill({status:201,contentType:'application/json',body:JSON.stringify({login_id:id,password:'SYNTHETIC_FIXTURE_PASSWORD_123456',recovery:'NONE',role:'standard-user'})})});
+ await page.goto('/setup');await expect(page.locator('.app-shell')).toHaveAttribute('data-ready','true');
+ const create=page.getByRole('button',{name:'Create private login',exact:true});await expect(create).toBeDisabled();await page.getByLabel('I will save my credentials; I understand there is no email recovery.').check();await create.click();
+ await expect(page.getByLabel('Private login ID',{exact:true})).toHaveValue(id);await expect(page.getByLabel('Private login password',{exact:true})).toHaveAttribute('type','password');await expect(page.getByRole('button',{name:'Sign in with my private account'})).toBeDisabled();
+ const download=page.waitForEvent('download');await page.getByRole('button',{name:'Download login details'}).click();expect((await download).suggestedFilename()).toBe('aviator-private-login.txt');
+ await page.getByLabel('I have saved my login ID and password.').check();await expect(page.getByRole('button',{name:'Sign in with my private account'})).toBeEnabled();expect(calls).toBe(1);
+});
+test('private signup errors do not fabricate an account or credentials',async({page})=>{await page.route('**/api/auth/private-account',route=>route.fulfill({status:429,contentType:'application/json',body:JSON.stringify({error:'Private account creation is temporarily limited. Try later.'})}));await page.goto('/setup');await page.getByLabel('I will save my credentials; I understand there is no email recovery.').check();await page.getByRole('button',{name:'Create private login',exact:true}).click();await expect(page.getByRole('alert').filter({hasText:'Private account creation'})).toBeVisible();await expect(page.getByLabel('Private login password',{exact:true})).toHaveCount(0)});

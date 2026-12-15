@@ -34,3 +34,6 @@
 .deterministic-frame { border: 2px solid #55e3ad; border-radius: 6px; background: #101b18; padding: 18px; margin: 16px 0; }
 .deterministic-frame strong { font: 26px/1.4 monospace; color: #7bf5c4; }
 .deterministic-frame p { margin-top: 8px; }
+
+.private-login-check { display: flex; align-items: flex-start; gap: 10px; margin: 18px 0; }
+.private-login-check input[type=checkbox] { width: 18px; min-width: 18px; height: 18px; margin: 0; }
