@@ -41,7 +41,7 @@ def main():
     try:
         records=[]
         for offset in range(0,1_000_000,1000):
-            query={'select':'rounds!inner(id,operator_id,round_no,crash_claimed,hash_sha256_commitment,round_ts,gap_ms),server_seed,client_seeds','tenant_id':f'eq.{args.tenant}','rounds.operator_id':f'eq.{args.operator}','rounds.verified':'eq.true','rounds.round_ts':f'lte.{config["cutoff"]}','order':'id.asc','limit':'1000','offset':str(offset)}
+            query={'select':'rounds!inner(id,operator_id,round_no,crash_claimed,hash_sha256_commitment,round_ts,gap_ms),server_seed,client_seeds','tenant_id':f'eq.{args.tenant}','rounds.operator_id':f'eq.{args.operator}','rounds.round_ts':f'lte.{config["cutoff"]}','order':'id.asc','limit':'1000','offset':str(offset)}
             page=api('/rest/v1/round_seeds?'+urlencode(query))
             for row in page:
                 records.append({**row['rounds'],'server_seed':row['server_seed'],'client_seeds':row['client_seeds'],'variant':variant})
