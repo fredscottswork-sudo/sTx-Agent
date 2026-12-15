@@ -25,3 +25,5 @@ test-results/
 aviator/data/
 aviator/crates/verifier/target/
 .vercel/
+
+*.tsbuildinfo

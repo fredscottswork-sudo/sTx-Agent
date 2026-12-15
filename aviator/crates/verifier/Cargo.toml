@@ -1,0 +1,13 @@
+[package]
+name = "aviator-verifier"
+version = "0.1.0"
+edition = "2021"
+license = "LicenseRef-Proprietary"
+[lib]
+crate-type = ["cdylib", "rlib"]
+[dependencies]
+sha2 = "0.10"
+wasm-bindgen = "0.2"
+[profile.release]
+lto = true
+opt-level = "s"
