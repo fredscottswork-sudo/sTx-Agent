@@ -7,10 +7,12 @@
 - Vercel: `stx-aviator-engine`, root directory `aviator`, Next.js preset,
   `npm ci`, `npm run build`, no output directory override.
 - Supabase development: `plkxbsnihfhvwujzgryi`, eu-west-2.
-- SQL migrations 001–007 applied to development. Every public table has RLS.
+- SQL migrations 001–008 applied to development. Every public table has RLS.
 - `ingest` Edge Function uses a custom bearer secret (`verify_jwt=false` deliberately;
   the function rejects requests without the exact secret).
-- `aviator-live-ingest` is registered with pg_cron at **2 seconds**.
+- `aviator-live-ingest` is registered with pg_cron at **2 seconds**. SQL gates the
+  HTTP invocation on an active, unexpired session and enabled operator, so idle
+  tenants do not burn Edge invocation quota.
 - A separate production project was rejected by Supabase's two-active-free-project
   account limit. No unrelated project was paused, deleted, repurposed or upgraded.
 - Main is not merged, no production release is promoted, and v1.0.0 is not tagged.
@@ -149,5 +151,5 @@ For incident containment, stop sessions / pause operators, then
 `select cron.unschedule('aviator-live-ingest');`. Promote the previous known-good
 Vercel deployment. Do not edit verified rounds. Restore corrupted data from a tested
 backup, not from provider model outputs. SQL rollbacks are under `supabase/rollbacks`
-and run in descending order (007 to 001). Export required records first: core rollback
+and run in descending order (008 to 001). Export required records first: core rollback
 is destructive. Shared extensions and wrapping keys intentionally survive rollback.

@@ -20,7 +20,7 @@ acceptance evidence. Date: 2026-12-15.
 | Tier 4 | Disabled; chronological empirical/decile candidate harness and Brier gate; no GBDT/isotonic/hazard/transformer deployment or live model artifact |
 | Staking | Full-curve contracts, net EV, flat/fraction/quarter Kelly, risk caps and explicit SKIP; no operator wager execution |
 | Production / DNS | **BLOCKED**: Supabase active-free-project limit; no approved custom domain supplied; Vercel preview ready |
-| Migrations | 001–007 applied to dev; production not provisioned |
+| Migrations | 001–008 applied to dev; production not provisioned |
 | Observability | Tenant health, JSON logs, audit/UI alerts, Sentry/PostHog hooks; external monitoring credentials not configured |
 | CI | First complete web/Rust/modelling runs green; final head checks linked on PR #4 |
 | TypeScript / any | Typecheck passes; no-explicit-any enforced across application source |
@@ -44,3 +44,10 @@ acceptance evidence. Date: 2026-12-15.
 The deployed WASM-gated Edge worker returned 30/30 HTTP 200 idle responses in the
 one-minute operational check after replacing a failed remote-module import with the
 integrity-checked typed ABI loader. No real rounds were inserted by that check.
+
+Validation on commit `eb231e2`: **30 Vitest tests**, **36 Playwright cases** across
+desktop/mobile (including all-route serious/critical axe checks and browser WASM),
+**7 Python tests**, and the Rust job passed in
+[Actions run 49578299789](https://github.com/fredscottswork-sudo/sTx-Agent/actions/runs/49578299789).
+Local production build and TypeScript/lint also pass. The subsequent migration 008
+only adds SQL-side active-session gating to avoid idle Edge invocations.
