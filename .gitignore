@@ -14,3 +14,14 @@ htmlcov/
 # Local configuration and run data (the example config is tracked).
 stx.config.toml
 .stx/
+
+# Aviator local build / credentials / datasets
+node_modules/
+.next/
+.env*
+!.env.example
+playwright-report/
+test-results/
+aviator/data/
+aviator/crates/verifier/target/
+.vercel/
