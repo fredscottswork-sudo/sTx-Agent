@@ -1,4 +1,5 @@
 /** Always-on process. Run only in a private worker with its own service-role key. */
+import {CollectorAccessError} from '../src/lib/collectors/access';
 import {randomUUID,createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
@@ -24,9 +25,9 @@ async function run(connection:Connection,controller:AbortController,leaseOwner:s
  let observed=connection.observed_count,verified=connection.verified_count,lastNo:string|undefined,lastSeen:string|undefined,seen=new Set<string>(),failures=connection.failure_count;
  const {data:operator,error:opError}=await db.from('operators').select('variant').eq('id',connection.operator_id).single();if(opError)throw new Error('OPERATOR_UNAVAILABLE');
  let variant:string=operator.variant;
- const checkpoint=async(status:string,detail:string,release=false)=>{
+ const checkpoint=async(status:string,detail:string,release=false,cooldownMs=retryDelay(failures))=>{
   if(!release&&lastSeen&&Date.now()-Date.parse(lastSeen)>45000){status='connecting';detail='Transport connected; no new rounds in the last 45 seconds.'}
-  const {data,error}=await db.from('connections').update({status,detail,observed_count:observed,verified_count:verified,...(lastNo?{last_round_no:lastNo,last_seen_at:lastSeen}:{}),failure_count:failures,lease_until:release?null:new Date(Date.now()+45000).toISOString(),...(release?{lease_owner:null,next_attempt_at:new Date(Date.now()+retryDelay(failures)).toISOString()}:{})}).eq('id',connection.id).eq('lease_owner',owner).eq('enabled',true).select('id');
+  const {data,error}=await db.from('connections').update({status,detail,observed_count:observed,verified_count:verified,...(lastNo?{last_round_no:lastNo,last_seen_at:lastSeen}:{}),failure_count:failures,lease_until:release?null:new Date(Date.now()+45000).toISOString(),...(release?{lease_owner:null,next_attempt_at:new Date(Date.now()+cooldownMs).toISOString()}:{})}).eq('id',connection.id).eq('lease_owner',owner).eq('enabled',true).select('id');
   if(error||!data?.length){controller.abort();throw new Error('LEASE_LOST')}
  };
  let chain=Promise.resolve();
@@ -63,7 +64,13 @@ async function run(connection:Connection,controller:AbortController,leaseOwner:s
   const options={endpoint:connection.endpoint,key:typeof secret==='string'?secret:undefined,signal:controller.signal,onBatch:persist,onConnected:()=>checkpoint('connecting','Transport connected; waiting for recognizable round messages.')};
   await ({rest:collectRest,websocket:collectWebSocket,browser:collectBrowser}[connection.transport])(options);
  }catch(error){
-  if(!controller.signal.aborted){failures++;const code=error instanceof Error&&/^[A-Z_]+$/.test(error.message)?error.message:'COLLECTOR_ERROR';await checkpoint(/AUTH|BROWSER_NOT|UNSUPPORTED/.test(code)?'blocked':'retrying',`${code}. Will retry automatically; use a direct authorized endpoint if the site needs authentication.`,true).catch(()=>{});}
+  if(!controller.signal.aborted){
+   failures++;const access=error instanceof CollectorAccessError?error:null;
+   const code=error instanceof Error&&/^[A-Z_]+$/.test(error.message)?error.message:'COLLECTOR_ERROR';
+   const cooldown=access?.cooldownMs??(/AUTH/.test(code)?1800000:retryDelay(failures));
+   const retryAt=new Date(Date.now()+cooldown).toISOString();
+   await checkpoint(access||/AUTH|BROWSER_NOT|UNSUPPORTED/.test(code)?'blocked':'retrying',`${code}${access?` · HTTP ${access.status}`:''}. Next attempt: ${retryAt}. No access checks are bypassed.`,true,cooldown).catch(()=>{});
+  }
  }finally{
   clearInterval(heartbeat);await chain.catch(()=>{});
   await db.from('connections').update({lease_owner:null,lease_until:null}).eq('id',connection.id).eq('lease_owner',owner);

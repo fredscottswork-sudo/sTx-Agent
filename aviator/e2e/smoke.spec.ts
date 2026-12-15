@@ -4,3 +4,10 @@ for(const [path,title] of pages)test(`${path} renders with no horizontal overflo
 test('no numerical results are fabricated',async({page})=>{await page.goto('/backtest');await expect(page.locator('.app-shell')).toHaveAttribute('data-ready','true');await expect(page.getByText('NOT RUN · No numerical results are fabricated.')).toBeVisible();await expect(page.getByRole('cell',{name:'Flat 1.5x',exact:true})).toBeVisible()});
 test('guest actions fail closed',async({page})=>{await page.goto('/operators');await expect(page.locator('.app-shell')).toHaveAttribute('data-ready','true');await page.getByRole('button',{name:'Detect & connect'}).click();await expect(page.getByRole('status')).toContainText('Sign in and create a workspace')});
 test('navigation shortcuts',async({page})=>{await page.goto('/dashboard');await expect(page.locator('.app-shell')).toHaveAttribute('data-ready','true');await page.keyboard.press('Alt+2');await expect(page).toHaveURL(/\/engine$/)});
+test('betPawa presets distinguish unverified live markets from isolated demo',async({page})=>{
+ await page.goto('/operators');await expect(page.locator('.app-shell')).toHaveAttribute('data-ready','true');
+ const preset=page.getByLabel('betPawa market preset');await preset.selectOption({label:'Spribe demo · separate dataset'});
+ await expect(page.getByLabel('Site or API URL')).toHaveValue('https://demo.spribe.io/launch/aviator?currency=USD&lang=EN');
+ await expect(page.getByText('DEMO · betpawa-demo is isolated from live-market statistics.',{exact:false})).toBeVisible();
+ await preset.selectOption('https://www.betpawa.ug/casino/game/3187');await expect(page.getByText('LIVE MARKET · route supplied, interface not yet independently verified.',{exact:false})).toBeVisible();
+});

@@ -1,11 +1,19 @@
+import {betpawaSource} from '../operators/betpawa';
 import {getDomain} from 'tldts';
 import {publicFetch,webUrl,type PublicResponse} from './network';
 import {extractRounds,type ObservedRound} from './normalize';
-export type Candidate={url:string;transport:'rest'|'websocket'|'browser';evidence:'verified-format'|'observed-format'|'page-reference';samples:number;completeSeeds:number};
+export type Candidate={url:string;transport:'rest'|'websocket'|'browser';evidence:'verified-format'|'observed-format'|'page-reference'|'operator-profile';samples:number;completeSeeds:number};
 export type Discovery={siteUrl:string;title:string;status:'ready'|'needs-browser'|'authentication-required'|'no-supported-feed';candidates:Candidate[];sample:ObservedRound[];steps:{label:string;state:'done'|'warning';detail:string}[]};
 type Fetcher=(url:string)=>Promise<PublicResponse>;
 export async function discoverConnection(input:string,fetcher:Fetcher=publicFetch):Promise<Discovery>{
- const url=webUrl(input),steps:Discovery['steps']=[];const first=await fetcher(url.href);
+ const url=webUrl(input),steps:Discovery['steps']=[];
+ const source=betpawaSource(url.href);
+ if(source)return{siteUrl:url.href,title:source.title,status:'needs-browser',sample:[],candidates:[{url:url.href,transport:'browser',evidence:'operator-profile',samples:0,completeSeeds:0}],steps:[
+  {label:'Operator profile',state:'warning',detail:`${source.dataset}: supplied market route, not independently verified. A public browser collector is required; no endpoint paths are guessed.`},
+  {label:'Integration readiness',state:'warning',detail:'Live iframe protocol and history selectors have not been captured. No authenticated profile or storageState is loaded.'},
+  {label:'Evidence boundary',state:'warning',detail:'Tier 3 is informational only. DOM results cannot train verified models. Demo and each live market use distinct operator UUIDs.'}
+ ]};
+ const first=await fetcher(url.href);
  const base=webUrl(first.url);const output:Discovery={siteUrl:base.href,title:base.hostname,status:'no-supported-feed',candidates:[],sample:[],steps};
  if([401,403].includes(first.status)){output.status='authentication-required';steps.push({label:'Site access',state:'warning',detail:'This site requires login, rejects automated access, or has a geographic restriction. No access controls were bypassed.'});return output}
  if(first.status<200||first.status>=300)throw new Error(`The site returned HTTP ${first.status}. Check the URL or use the direct feed endpoint.`);

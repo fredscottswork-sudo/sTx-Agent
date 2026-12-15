@@ -103,3 +103,17 @@ No real operator model has yet passed these gates; test fixtures are not evidenc
 - Roll back migration 010 **before** 009; stop workers first. Export any operational
   telemetry before dropping its tables. Raw verified round/seed ledgers are not
   dropped by these rollbacks.
+
+## betPawa profile / offline findings
+
+See [`../../docs/operator-discovery/betpawa.md`](../../docs/operator-discovery/betpawa.md).
+Market presets are user-supplied and unverified; no live selectors, authenticated
+storageState, current/next seed exposure scan, or OCR were added. The post-round
+aggregate CLI is `npm run operator:diagnose -- input.json new-report.json`.
+
+Ordinary 429 responses stop collection for >=60s, and 401/403 for >=30 minutes;
+longer valid Retry-After values are honored up to seven days. This includes WSS
+handshakes and bridged browser sockets. Browser sockets are bounded to four open
+and eight attempts/minute, with no access-control evasion. Health persists the
+next eligible attempt. Anonymous history needs an inspected history-only selector
+recipe; the live betPawa profile deliberately has none yet.
