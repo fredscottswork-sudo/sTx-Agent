@@ -11,8 +11,8 @@ export function AccountAccess({message=''}:{message?:string}){
  const perform=async(kind:'signin'|'signup'|'resend'|'reset')=>{
   if(busy)return;setBusy(true);setStatus('');setFailed(false);
   try{
-   const db=browserDb();if(!db)throw new Error('Account service is not configured.');
    const address=email.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address))throw new Error('Enter your email address first.');
+   const db=browserDb();if(!db)throw new Error('Account service is not configured.');
    const callback=authEmailRedirect(window.location.origin);
    if(kind==='signin'){
     const {error}=await db.auth.signInWithPassword({email:address,password});if(error)throw new Error(authMessage(error.code));
