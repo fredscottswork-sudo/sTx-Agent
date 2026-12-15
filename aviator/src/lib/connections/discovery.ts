@@ -15,7 +15,7 @@ export async function discoverConnection(input:string,fetcher:Fetcher=publicFetc
  };
  if(inspect(first)){output.status='ready';steps.push({label:'Round feed detected',state:'done',detail:`Detected ${output.sample.length} round records and ${output.sample.filter(s=>s.verifiedInput).length} complete fairness inputs.`});return output}
  const html=first.text();output.title=html.match(/<title[^>]*>([^<]{1,160})<\/title>/i)?.[1]?.replace(/&amp;/g,'&').trim()??base.hostname;
- const sameSite=(candidate:URL)=>getDomain(candidate.hostname)===getDomain(base.hostname)&&!!getDomain(base.hostname);
+ const sameSite=(candidate:URL)=>getDomain(candidate.hostname,{allowPrivateDomains:true})===getDomain(base.hostname,{allowPrivateDomains:true})&&!!getDomain(base.hostname,{allowPrivateDomains:true});
  const urls=new Set<string>();const assets=new Set<string>();
  const extract=(text:string,source:URL)=>{
   for(const match of text.matchAll(/(?:["'`])((?:https:\/\/|wss:\/\/|\/)[^\s"'`<>\\]{2,500})(?:["'`])/g)){

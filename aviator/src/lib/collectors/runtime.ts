@@ -43,7 +43,7 @@ export async function collectWebSocket(options:CollectorOptions,bridge?:{onText:
 export async function collectBrowser(options:CollectorOptions){
  if(options.key)throw new Error('BROWSER_KEYS_NOT_SUPPORTED');
  const executablePath=process.env.CHROMIUM_EXECUTABLE_PATH;if(!executablePath)throw new Error('BROWSER_NOT_CONFIGURED');
- const site=webUrl(options.endpoint),domain=getDomain(site.hostname);if(!domain)throw new Error('PUBLIC_DOMAIN_REQUIRED');
+ const site=webUrl(options.endpoint),domain=getDomain(site.hostname,{allowPrivateDomains:true});if(!domain)throw new Error('PUBLIC_DOMAIN_REQUIRED');
  const browser=await chromium.launch({executablePath,headless:true,env:Object.fromEntries(Object.entries(process.env).filter(([k,v])=>!!v&&['PATH','HOME','TMPDIR','LD_LIBRARY_PATH'].includes(k))) as Record<string,string>,args:['--disable-dev-shm-usage','--disable-quic','--force-webrtc-ip-handling-policy=disable_non_proxied_udp','--proxy-server=http://127.0.0.1:9','--proxy-bypass-list=<-loopback>']});
  const controller=new AbortController();const abort=()=>{controller.abort();void browser.close()};options.signal.addEventListener('abort',abort,{once:true});
  const context=await browser.newContext({serviceWorkers:'block',acceptDownloads:false,permissions:[],ignoreHTTPSErrors:false});
@@ -60,7 +60,7 @@ export async function collectBrowser(options:CollectorOptions){
    if(Date.now()-epoch>60000){requests=0;epoch=Date.now()}
    try{
     const request=route.request();if(request.method()!=='GET'||++requests>180||['image','font','media'].includes(request.resourceType())){await route.abort();return}
-    const target=webUrl(request.url());if(getDomain(target.hostname)!==domain){await route.abort();return}
+    const target=webUrl(request.url());if(getDomain(target.hostname,{allowPrivateDomains:true})!==domain){await route.abort();return}
     const response=await (options.read??publicFetch)(target.href,{maxBytes:2*1024*1024,redirects:0});
     // Never forward Set-Cookie, redirects, server auth challenges or upstream headers.
     await route.fulfill({status:response.status,headers:{'content-type':response.contentType},body:Buffer.from(response.bytes)});
@@ -69,7 +69,7 @@ export async function collectBrowser(options:CollectorOptions){
   });
   await context.routeWebSocket('**/*',async route=>{
    try{
-    const target=webUrl(route.url(),true);if(getDomain(target.hostname)!==domain)throw new Error('CROSS_SITE_SOCKET');
+    const target=webUrl(route.url(),true);if(getDomain(target.hostname,{allowPrivateDomains:true})!==domain)throw new Error('CROSS_SITE_SOCKET');
     await collectWebSocket({...options,endpoint:target.href,key:undefined,signal:controller.signal,onBatch:async rows=>persist(rows),onConnected:async()=>{}},{onText:text=>route.send(text),attach:send=>route.onMessage(message=>{if(typeof message==='string')send(message)})});
    }catch{await route.close().catch(()=>{})}
   });

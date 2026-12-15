@@ -30,6 +30,7 @@ describe('public interface discovery',()=>{
   const fetcher=vi.fn(async(url:string)=>url.endsWith('/rounds')?response(url,{rounds:[round]}):response(url,'<title>Operator</title><script src="/app.js"></script> "/api/rounds" "https://evil.com/history" "http://127.0.0.1/rounds"'));
   const report=await discoverConnection('https://example.com',fetcher);expect(report.status).toBe('ready');expect(fetcher.mock.calls.map(c=>c[0])).toEqual(['https://example.com/','https://example.com/app.js','https://example.com/api/rounds']);
  });
+ it('treats shared-hosting private suffixes as separate sites',async()=>{const fetcher=vi.fn(async(url:string)=>response(url,'"https://attacker.github.io/history"'));await discoverConnection('https://legit.github.io',fetcher);expect(fetcher).toHaveBeenCalledTimes(1)});
  it('reports access restrictions without further probes',async()=>{const fetcher=vi.fn(async(url:string)=>response(url,'CAPTCHA',403));expect((await discoverConnection('https://example.com',fetcher)).status).toBe('authentication-required');expect(fetcher).toHaveBeenCalledTimes(1)});
  it('offers browser collection honestly when no recognizable feed is available',async()=>{const report=await discoverConnection('https://example.com',async u=>response(u,'<html>App shell</html>'));expect(report.status).toBe('needs-browser');expect(report.sample).toEqual([]);expect(report.candidates[0].transport).toBe('browser')});
 });

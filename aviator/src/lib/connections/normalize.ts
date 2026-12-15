@@ -13,6 +13,7 @@ function timestamp(value:unknown):string|null{
 export function normalizeRound(value:unknown,settledContext=false):ObservedRound|null{
  if(!value||typeof value!=='object'||Array.isArray(value))return null;const r=value as Record<string,unknown>;
  const roundNo=pick(r,idKeys),crash=numeric(pick(r,crashKeys));
+ if(typeof roundNo==='number'&&!Number.isFinite(roundNo))return null;
  if((typeof roundNo!=='string'&&typeof roundNo!=='number')||(String(roundNo).length===0||String(roundNo).length>100)||crash===null)return null;
  const ts=timestamp(pick(r,timeKeys));
  const server=pick(r,['server_seed','serverSeed']);let clients=pick(r,['client_seeds','clientSeeds']);
