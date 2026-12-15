@@ -102,9 +102,15 @@ appear in `audit_log`. Duplicates return null without overwriting the ledger.
 Current worker performs per-round RPCs; use small incremental batches. High-throughput
 backfill needs a batched importer/lease strategy before production scale.
 
-Persistent WebSocket/DOM collectors are interfaces, not deployed processes. The Edge
-worker does not host Chromium or a durable socket. The generic persistent REST
-adapter supports 1500ms polling; the deployed cron worker cadence is 2000ms.
+The URL-only wizard now creates managed connections without requiring users to
+format normalized feeds or edit host allowlists. It supports recognized public
+interfaces, not arbitrary login-protected casino integrations.
+
+`worker/index.ts` implements persistent native WebSocket, DNS-pinned REST (1500ms),
+and isolated browser collection, with leases, backoff, checkpoints and separate
+observations. It still needs an **always-on host**; it is not deployed by Vercel.
+See [worker deployment/runbook](worker/README.md). The legacy Edge cron remains
+2000ms/session-gated and does not host Chromium or durable sockets.
 
 ## Offline evaluation
 
@@ -112,7 +118,15 @@ Python is offline only. `modelling/pipeline.py` exports one tenant/operator at a
 cutoff, recomputes seed evidence, refuses under 25k training + 5k OOS, evaluates
 chronological folds and mandatory baselines, runs 10k Monte Carlo sessions per
 configuration, stores a private report and persists status + git SHA to `backtests`.
-It never enables a model from its reused evaluation folds.
+It never enables a model from its reused evaluation folds. Advanced ridge-logistic
+and gradient-boosted-stump candidates require 40k total verified rounds: >=25k
+fitting, 5k calibration, 5k selection and 5k final untouched holdout. Monotonic
+calibrated artifacts can activate only after the conservative final Brier gate.
+Publication checks the worker's lease atomically in SQL.
+
+The Backtest screen now queues jobs directly through `queue_backtest`; the persistent
+worker handles setup automatically for users. This is an alternative to the GitHub
+workflow below, not a bypass of the GitHub Environment permission restriction.
 
 Workflow: `Aviator offline backtest`, inputs tenant/operator UUID. It expects a GitHub
 Environment `aviator-dev` with secrets `SUPABASE_URL` and
@@ -126,8 +140,9 @@ an unrestricted secret scope. Environment provisioning is still required.
 Preview deployments build from the current feature branch. Production builds from
 main only after acceptance and CI pass. `vercel.json` schedules maintenance daily
 at 02:00 UTC, not live ingestion. It expires sessions and disables seven-day-stale
-models. Actual model evaluation remains the offline workflow; automatic retraining
-is not deployed. Vercel cron runs on production, so it is not registered as a live
+models. Model evaluation runs in the separate Python worker (or the offline workflow);
+automatic scheduled retraining is not deployed. The UI can enqueue evaluations
+without a manual workflow dispatch once the persistent worker is hosted. Vercel cron runs on production, so it is not registered as a live
 production job yet.
 
 `GET /api/health` requires user authentication and reports tenant-scoped ingestion
@@ -155,3 +170,21 @@ Vercel deployment. Do not edit verified rounds. Restore corrupted data from a te
 backup, not from provider model outputs. SQL rollbacks are under `supabase/rollbacks`
 and run in descending order (008 to 001). Export required records first: core rollback
 is destructive. Shared extensions and wrapping keys intentionally survive rollback.
+
+## Connection/model expansion validation — 2026-12-15
+
+- Migrations 009 (connection telemetry, vault, leases, queue) and 010 (atomic
+  model publication) applied to development. Transactional dev tests passed:
+  cross-tenant denial, encrypted secret roundtrip, denied client key read,
+  30k per-operator coverage gate, exclusive collector leases, immutable/deduped
+  observations, stale publisher rejection and fail-closed uncertainty gate.
+- New local checks: 73 Vitest, 38 desktop/mobile Playwright, 11 Python tests,
+  lint/typecheck/build, production dependency audit (zero vulnerabilities).
+- Persistent worker host **not provisioned**. Docker build **not executed**
+  (no Docker daemon in Arena). No real feed, model, or real-data backtest added.
+- Previous Lighthouse 99/100 predates this expansion; do not treat it as a
+  fresh measurement of the changed UI or deployed preview.
+
+Browser collector integration also passed in real Chromium against isolated
+HTML/JSON/DOM fixtures, including denied POST/private-address egress. This is
+software validation, not live operator acceptance.

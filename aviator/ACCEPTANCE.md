@@ -11,21 +11,22 @@ acceptance evidence. Date: 2026-12-15.
 | Key vault | pgsodium installed; encryption/decryption + masked read + denied client read tested transactionally |
 | Live loop | Edge function deployed; pg_cron registered every 2 seconds; no authorized operator feed supplied |
 | 25,000 verified rounds | **0**; no operator source or full seed dataset supplied |
+| URL-only onboarding | Automatic supported-interface discovery, encrypted optional Bearer key, real REST/WSS/browser worker code; always-on host **not provisioned**, no real site connected |
 | Seven routes | Implemented; guest/navigation/WASM/mobile tests; real empty database, not sample data |
-| Full backtest | Harness + persistence workflow implemented; **not run on real rounds**; GitHub Environment creation blocked by integration permissions |
+| Full backtest | One-click leased queue + Python worker implemented; **not run on real rounds**; persistent host not provisioned; optional GitHub Environment remains permission-blocked |
 | Three providers configured | **0**; no external provider credentials supplied; registry, encrypted storage, native call adapters, probes, routing and caps implemented |
 | Tier 1 | Commitment/chain/reuse analyzer and deterministic curve function; no attested pre-round collection deployed |
 | Tier 2 | Compiled integer/timestamp-seconds search across up to 4 Web Workers; recovery persists with untrusted user provenance; no general PRNG-state recovery |
 | Tier 3 | Known-prefix baseline; no manufactured seat advantage |
-| Tier 4 | Disabled; chronological empirical/decile candidate harness and Brier gate; no GBDT/isotonic/hazard/transformer deployment or live model artifact |
+| Tier 4 | Disabled pending real evidence; ridge logistic + logistic boosted stumps, Platt calibration, independent 5k calibration/selection/final periods, private artifact inference and uncertainty gate implemented; **no validated real model** |
 | Staking | Full-curve contracts, net EV, flat/fraction/quarter Kelly, risk caps and explicit SKIP; no operator wager execution |
 | Production / DNS | **BLOCKED**: Supabase active-free-project limit; no approved custom domain supplied; Vercel preview ready |
-| Migrations | 001–008 applied to dev; production not provisioned |
+| Migrations | 001–010 applied to dev; production not provisioned |
 | Observability | Tenant health, JSON logs, audit/UI alerts, Sentry/PostHog hooks; external monitoring credentials not configured |
 | CI | First complete web/Rust/modelling runs green; final head checks linked on PR #4 |
 | TypeScript / any | Typecheck passes; no-explicit-any enforced across application source |
 | Dependency audit | Zero vulnerabilities after transitive security overrides at last audit |
-| Lighthouse | Local production dashboard: performance **99**, accessibility **100**; not a measurement of the deployed protected preview |
+| Lighthouse | Prior local production dashboard (before connection/model expansion): performance **99**, accessibility **100**; not a measurement of the deployed protected preview |
 | Release | Feature branch committed/pushed, PR open; no main merge, production promotion, or v1.0.0 tag |
 
 ## Deliberate fail-closed boundaries
@@ -51,3 +52,14 @@ desktop/mobile (including all-route serious/critical axe checks and browser WASM
 [Actions run 49578299789](https://github.com/fredscottswork-sudo/sTx-Agent/actions/runs/49578299789).
 Local production build and TypeScript/lint also pass. The subsequent migration 008
 only adds SQL-side active-session gating to avoid idle Edge invocations.
+
+Expansion local validation: **73 Vitest**, **38 Playwright**, **11 Python** tests;
+production build, lint, typecheck and dependency audit pass. SQL 009/010 live dev
+isolation/publication checks passed transactionally with every fixture rolled back.
+Transport unit tests use isolated mocks; they do **not** claim a live casino,
+real production browser collection or deployed always-on worker. Synthetic model
+fixtures check chronology/parity only and never enter a live database or model registry.
+
+Browser collector integration also passed in real Chromium against isolated
+HTML/JSON/DOM fixtures, including denied POST/private-address egress. This is
+software validation, not live operator acceptance.

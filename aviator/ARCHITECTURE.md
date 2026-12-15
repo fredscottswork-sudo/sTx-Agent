@@ -17,3 +17,20 @@ An isolated Next.js 15 application in `aviator/`, preserving the existing STX ag
 - Knowing first-three client seeds does not provide a statistical edge against an unknown uniform server seed.
 - Detecting a forward hash chain is not proof of future reuse or of unknown client seeds.
 - Net expected return is `p*x-1`; 0.97 is already embedded in the baseline, not charged twice.
+
+## Connection and residual-model workers
+
+URL discovery uses public read-only references, bounded same-site asset inspection
+and pinned public DNS for each actual TLS/WSS connection. Keys never travel to
+discovered assets. A leased always-on worker handles native sockets, isolated
+browsers and REST; Vercel handles short authenticated onboarding/inference requests.
+Observations and verified rounds are different append-only datasets. Running
+multiplier ticks cannot become settled crash outcomes. Later full seed evidence
+can verify a previously observed ID without overwriting either record.
+
+Backtests use an authenticated queue, per-operator coverage gate, exclusive leases
+and atomic publication. Advanced candidates use strictly lagged features, separate
+fit/calibrate/select/final boundaries, calibrated monotone survival probabilities
+and a conservative block-loss Brier gate. Private frozen artifact inference in
+TypeScript is parity-tested against Python; missing/stale/unproven evidence falls
+back to Tier 0. Worker hosting remains a deployment prerequisite, not an Edge cron.

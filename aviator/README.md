@@ -30,7 +30,8 @@ operator and providers. Credentials are never prepopulated.
 - `/backtest`: configuration, real run history, all mandatory baseline rows, equity
   curves and metrics. No fabricated numerical report when a run does not exist.
 - `/operators`: normalized REST feeds, formula auto-detection, enable/pause, selected
-  forecast operator. WebSocket/DOM interfaces need externally hosted collectors.
+  forecast operator. URL-only discovery and persistent REST/WSS/browser worker are
+  implemented; an always-on worker host still must be provisioned. See `worker/README.md`.
 - `/settings`: Auth, tenant creation, bankroll/risk/grid settings, expiring sessions.
 
 ## Test
@@ -62,3 +63,16 @@ A known client prefix does not narrow a uniformly unknown server seed. A hash-ch
 pattern alone does not supply all future hash inputs. Tier 0 always emits SKIP.
 
 [Architecture](ARCHITECTURE.md) · [Acceptance ledger](ACCEPTANCE.md) · [Deployment](DEPLOY.md)
+
+## Simpler connections and automated evaluation
+
+Operators → paste a public site or authorized endpoint → **Detect & connect**.
+Optional keys are encrypted Bearer credentials scoped to the direct API. Connection
+health distinguishes waiting/connecting/live/stale/blocked; published observations
+without complete seed evidence remain visibly unverified. Backtest → choose source
+→ **Run backtest** enqueues the full Python pipeline, not instructions for manual setup.
+
+A persistent worker is required behind these controls; it is **not hosted by Vercel**.
+Deployment commands, interface support, DNS-pinning/browser isolation and the
+40k advanced model holdout policy are documented in [worker/README.md](worker/README.md).
+No model advantage or real operator connection has been demonstrated yet.

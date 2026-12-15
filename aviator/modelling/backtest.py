@@ -8,6 +8,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import random
 import statistics
 import subprocess
@@ -191,7 +192,7 @@ def main():
     for target in map(float,args.targets.split(',')):
         for fraction in map(float,args.fractions.split(',')):
             results.append(evaluate(observed,target,fraction,f'Sweep {target}x / {fraction:.1%}'))
-    sha = subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip()
+    sha = os.environ.get('AVIATOR_GIT_SHA') or subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip()
     report = {'git_sha': sha, 'coverage': coverage, 'model': model, 'results': results,
               'config': {'targets':args.targets,'fractions':args.fractions,'variant':args.variant}}
     args.output.write_text(json.dumps(report, indent=2, allow_nan=False))
