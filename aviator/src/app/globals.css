@@ -8,3 +8,14 @@
 @media(max-width:400px){.current-call{grid-template-columns:1fr}.current-call .panel-heading{grid-column:auto}.current-call .call-details{padding-top:0}.stats-grid{gap:7px}.metric{padding:12px}.metric-label{font-size:9px}.metric-value{font-size:25px}.metric p{font-size:8px}.service-status{display:none}.page-heading h1{font-size:24px}.empty-steps{display:none}.panel-heading{gap:6px}.panel-heading .badge{font-size:7px}.context-strip>span:nth-child(2){display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .audit-list{padding:0 20px 18px}.audit-list>div{display:flex;justify-content:space-between;gap:10px;padding:11px 0;font:9px monospace;border-bottom:1px solid #29382e;color:#afc4a5}.audit-list time{color:#8da18c;font-size:8px}
+
+/* One-input source onboarding; status stays inline rather than interrupting flow. */
+.source-onboarding { max-width: 840px; }
+.source-onboarding details { margin: 14px 0; color: var(--muted); }
+.source-onboarding summary { cursor: pointer; padding: 8px 0; font-size: 13px; }
+.source-onboarding details label { margin-top: 12px; }
+.connection-card { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.connection-card:first-child { padding-top: 0; }
+.connection-card:last-child { border-bottom: 0; }
+.connection-card strong { overflow-wrap: anywhere; }
+.connection-card .tier-card-title { flex-wrap: wrap; }
