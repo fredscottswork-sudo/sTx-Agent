@@ -10,12 +10,14 @@
 .audit-list{padding:0 20px 18px}.audit-list>div{display:flex;justify-content:space-between;gap:10px;padding:11px 0;font:9px monospace;border-bottom:1px solid #29382e;color:#afc4a5}.audit-list time{color:#8da18c;font-size:8px}
 
 /* One-input source onboarding; status stays inline rather than interrupting flow. */
-.source-onboarding { max-width: 840px; }
+.source-onboarding { max-width: 840px; margin: 0 20px 20px; }
 .source-onboarding details { margin: 14px 0; color: var(--muted); }
 .source-onboarding summary { cursor: pointer; padding: 8px 0; font-size: 13px; }
 .source-onboarding details label { margin-top: 12px; }
-.connection-card { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.connection-card { margin: 0 20px; padding: 16px 0; border-bottom: 1px solid var(--border); }
 .connection-card:first-child { padding-top: 0; }
 .connection-card:last-child { border-bottom: 0; }
 .connection-card strong { overflow-wrap: anywhere; }
 .connection-card .tier-card-title { flex-wrap: wrap; }
+
+.panel > p { margin: 0 20px 16px; }

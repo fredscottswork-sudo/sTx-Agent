@@ -53,7 +53,7 @@ desktop/mobile (including all-route serious/critical axe checks and browser WASM
 Local production build and TypeScript/lint also pass. The subsequent migration 008
 only adds SQL-side active-session gating to avoid idle Edge invocations.
 
-Expansion local validation: **73 Vitest**, **38 Playwright**, **11 Python** tests;
+Expansion local validation: **74 Vitest**, **38 Playwright**, **11 Python** tests;
 production build, lint, typecheck and dependency audit pass. SQL 009/010 live dev
 isolation/publication checks passed transactionally with every fixture rolled back.
 Transport unit tests use isolated mocks; they do **not** claim a live casino,
@@ -63,3 +63,7 @@ fixtures check chronology/parity only and never enter a live database or model r
 Browser collector integration also passed in real Chromium against isolated
 HTML/JSON/DOM fixtures, including denied POST/private-address egress. This is
 software validation, not live operator acceptance.
+
+Connection/model application revision `7a88566` passed full CI: [run 49632030364](https://github.com/fredscottswork-sudo/sTx-Agent/actions/runs/49632030364).
+Its Vercel preview is READY: https://stx-aviator-engine-dek2ldjri-fredscottswork-1879s-projects.vercel.app/operators
+(`dpl_ED3B2owHmvRpy5N6Tze9Jmp1LhVQ`). Subsequent onboarding changes are visual spacing only.

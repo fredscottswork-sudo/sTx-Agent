@@ -178,7 +178,7 @@ is destructive. Shared extensions and wrapping keys intentionally survive rollba
   cross-tenant denial, encrypted secret roundtrip, denied client key read,
   30k per-operator coverage gate, exclusive collector leases, immutable/deduped
   observations, stale publisher rejection and fail-closed uncertainty gate.
-- New local checks: 73 Vitest, 38 desktop/mobile Playwright, 11 Python tests,
+- New local checks: 74 Vitest, 38 desktop/mobile Playwright, 11 Python tests,
   lint/typecheck/build, production dependency audit (zero vulnerabilities).
 - Persistent worker host **not provisioned**. Docker build **not executed**
   (no Docker daemon in Arena). No real feed, model, or real-data backtest added.
@@ -188,3 +188,7 @@ is destructive. Shared extensions and wrapping keys intentionally survive rollba
 Browser collector integration also passed in real Chromium against isolated
 HTML/JSON/DOM fixtures, including denied POST/private-address egress. This is
 software validation, not live operator acceptance.
+
+Connection/model application revision `7a88566` passed full CI: [run 49632030364](https://github.com/fredscottswork-sudo/sTx-Agent/actions/runs/49632030364).
+Its Vercel preview is READY: https://stx-aviator-engine-dek2ldjri-fredscottswork-1879s-projects.vercel.app/operators
+(`dpl_ED3B2owHmvRpy5N6Tze9Jmp1LhVQ`). Subsequent onboarding changes are visual spacing only.
