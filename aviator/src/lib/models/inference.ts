@@ -23,5 +23,5 @@ export function inferResidual(artifact:Artifact,history:readonly number[]):Forec
   logits=[...m.base_logits];for(const stump of m.stumps){const leaf=features[stump.feature]<=stump.threshold?stump.left:stump.right;logits=logits.map((v,i)=>v+leaf[i])}
  }
  let previous=1;
- return{tier:4,confidence:'VALIDATED',evidence:`Frozen ${m.kind}; independent calibration, selection and final holdout.`,curve:TARGETS.map((target,i)=>{const value=1/(1+Math.exp(-Math.max(-25,Math.min(25,logits[i]*m.calibration.slope[i]+m.calibration.intercept[i]))));previous=Math.min(previous,Math.max(1e-7,Math.min(1-1e-7,value)));return{target,probability:previous}})};
+ return{tier:4,determinism_tier:null,confidence:'VALIDATED',evidence:`Frozen ${m.kind}; independent calibration, selection and final holdout.`,curve:TARGETS.map((target,i)=>{const value=1/(1+Math.exp(-Math.max(-25,Math.min(25,logits[i]*m.calibration.slope[i]+m.calibration.intercept[i]))));previous=Math.min(previous,Math.max(1e-7,Math.min(1-1e-7,value)));return{target,probability:previous}})};
 }

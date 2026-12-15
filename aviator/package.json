@@ -11,7 +11,8 @@
     "test:e2e": "playwright test",
     "lint": "eslint src --max-warnings 0",
     "worker": "node --env-file-if-exists=.env.local --import tsx worker/index.ts",
-    "operator:diagnose": "tsx worker/analyze-postround.ts"
+    "operator:diagnose": "tsx worker/analyze-postround.ts",
+    "operator:probe": "tsx worker/probe-determinism.ts"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.4",

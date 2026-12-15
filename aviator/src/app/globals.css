@@ -30,3 +30,7 @@
 .advanced-nav > summary { background: transparent; padding: 12px; color: #a1acad; }
 .advanced-nav .nav-item { padding-top: 10px; padding-bottom: 10px; }
 @media(max-width:760px){ .advanced-nav > summary {font-size:8px;padding:10px 2px;} .setup-check {flex-wrap:wrap;} }
+
+.deterministic-frame { border: 2px solid #55e3ad; border-radius: 6px; background: #101b18; padding: 18px; margin: 16px 0; }
+.deterministic-frame strong { font: 26px/1.4 monospace; color: #7bf5c4; }
+.deterministic-frame p { margin-top: 8px; }

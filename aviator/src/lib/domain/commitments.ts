@@ -7,7 +7,7 @@ export async function analyzeSeeds(observations: readonly SeedObservation[]) {
     const valid = await digest('SHA-256',row.seed) === row.commitment.toLowerCase();
     if (!valid) { alerts.push({kind:'COMMITMENT_MISMATCH',index,deterministic:false}); continue; }
     if (row.revealedAt < row.roundStartedAt && row.commitmentPublishedAt < row.revealedAt)
-      alerts.push({kind:'EARLY_REVEAL',index,deterministic:true});
+      alerts.push({kind:'EARLY_REVEAL',index,deterministic:false}); // Full client inputs and trusted timing still required.
     if (index > 0 && row.seed === await digest('SHA-256',observations[index-1].seed))
       alerts.push({kind:'FORWARD_HASH_CHAIN',index,deterministic:false});
     // Chain detection is evidence, not proof of the NEXT round's seed or client seeds.

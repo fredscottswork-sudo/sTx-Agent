@@ -2,7 +2,7 @@
 import {createContext,useContext,useEffect,useCallback,useState,type ReactNode} from 'react';
 import {z} from 'zod';
 import {browserDb} from './supabase/browser';
-const roundSchema=z.object({id:z.string(),operator_id:z.string(),round_no:z.string(),crash_verified:z.coerce.number().nullable(),crash_claimed:z.coerce.number(),verified:z.boolean(),mismatch:z.boolean(),round_ts:z.string(),tier_used:z.number(),hash_sha512:z.string().nullable()});
+const roundSchema=z.object({id:z.string(),operator_id:z.string(),round_no:z.string(),crash_verified:z.coerce.number().nullable(),crash_claimed:z.coerce.number(),verified:z.boolean(),mismatch:z.boolean(),round_ts:z.string(),tier_used:z.number(),hash_sha512:z.string().nullable(),determinism_tier:z.enum(['D1','D2','D3','D4','D5','D6','D7','D8','S']).nullish(),leak_source:z.string().nullish(),known_before_takeoff:z.boolean().nullish(),seed_pre_revealed:z.boolean().nullish(),chain_of:z.string().uuid().nullish(),latency_delta_ms:z.number().int().nullish()});
 const operatorSchema=z.object({id:z.string(),name:z.string(),variant:z.string(),adapter:z.string(),endpoint:z.string().nullable(),fairness_url:z.string().nullable(),enabled:z.boolean()});
 const providerSchema=z.object({id:z.string(),name:z.string(),kind:z.string(),model:z.string(),enabled:z.boolean()});
 const runSchema=z.object({id:z.string(),role:z.string(),mode:z.string(),status:z.string(),transcript:z.unknown(),created_at:z.string()});

@@ -1,0 +1,557 @@
+{
+  "version": 1,
+  "updated": "2026-12-15",
+  "live_claims_enabled": false,
+  "operators": [
+    {
+      "dataset": "betpawa-live-ng",
+      "name": "betPawa NG",
+      "classification": "UNRESOLVED",
+      "rows": [
+        {
+          "vector": "V1",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No authorized pre-takeoff capture joined to 200 verified revealed rounds."
+        },
+        {
+          "vector": "V4",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No authorized round-object capture across 200 rounds. No 10 Hz polling performed."
+        },
+        {
+          "vector": "V5",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No same-clock WS arrival and DOM render capture across 200 rounds."
+        },
+        {
+          "vector": "V2",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 500 verified consecutive round seed export."
+        },
+        {
+          "vector": "V3",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 1,000 verified round seed export; no bets placed."
+        },
+        {
+          "vector": "V6",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 1,000 verified seed sample or authorized generator specification. No live seed search."
+        },
+        {
+          "vector": "V7",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No explicitly authorized paired live/demo export. No sibling-host enumeration."
+        },
+        {
+          "vector": "V8",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No same-clock signal/render capture or server acceptance measurements. No cashout actions."
+        }
+      ]
+    },
+    {
+      "dataset": "betpawa-live-ug",
+      "name": "betPawa UG",
+      "classification": "UNRESOLVED",
+      "rows": [
+        {
+          "vector": "V1",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No authorized pre-takeoff capture joined to 200 verified revealed rounds."
+        },
+        {
+          "vector": "V4",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No authorized round-object capture across 200 rounds. No 10 Hz polling performed."
+        },
+        {
+          "vector": "V5",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No same-clock WS arrival and DOM render capture across 200 rounds."
+        },
+        {
+          "vector": "V2",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 500 verified consecutive round seed export."
+        },
+        {
+          "vector": "V3",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 1,000 verified round seed export; no bets placed."
+        },
+        {
+          "vector": "V6",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 1,000 verified seed sample or authorized generator specification. No live seed search."
+        },
+        {
+          "vector": "V7",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No explicitly authorized paired live/demo export. No sibling-host enumeration."
+        },
+        {
+          "vector": "V8",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No same-clock signal/render capture or server acceptance measurements. No cashout actions."
+        }
+      ]
+    },
+    {
+      "dataset": "betpawa-live-zm",
+      "name": "betPawa ZM",
+      "classification": "UNRESOLVED",
+      "rows": [
+        {
+          "vector": "V1",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No authorized pre-takeoff capture joined to 200 verified revealed rounds."
+        },
+        {
+          "vector": "V4",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No authorized round-object capture across 200 rounds. No 10 Hz polling performed."
+        },
+        {
+          "vector": "V5",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No same-clock WS arrival and DOM render capture across 200 rounds."
+        },
+        {
+          "vector": "V2",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 500 verified consecutive round seed export."
+        },
+        {
+          "vector": "V3",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 1,000 verified round seed export; no bets placed."
+        },
+        {
+          "vector": "V6",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 1,000 verified seed sample or authorized generator specification. No live seed search."
+        },
+        {
+          "vector": "V7",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No explicitly authorized paired live/demo export. No sibling-host enumeration."
+        },
+        {
+          "vector": "V8",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No same-clock signal/render capture or server acceptance measurements. No cashout actions."
+        }
+      ]
+    },
+    {
+      "dataset": "betpawa-live-sl",
+      "name": "betPawa SL",
+      "classification": "UNRESOLVED",
+      "rows": [
+        {
+          "vector": "V1",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No authorized pre-takeoff capture joined to 200 verified revealed rounds."
+        },
+        {
+          "vector": "V4",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No authorized round-object capture across 200 rounds. No 10 Hz polling performed."
+        },
+        {
+          "vector": "V5",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No same-clock WS arrival and DOM render capture across 200 rounds."
+        },
+        {
+          "vector": "V2",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 500 verified consecutive round seed export."
+        },
+        {
+          "vector": "V3",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 1,000 verified round seed export; no bets placed."
+        },
+        {
+          "vector": "V6",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 1,000 verified seed sample or authorized generator specification. No live seed search."
+        },
+        {
+          "vector": "V7",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No explicitly authorized paired live/demo export. No sibling-host enumeration."
+        },
+        {
+          "vector": "V8",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No same-clock signal/render capture or server acceptance measurements. No cashout actions."
+        }
+      ]
+    },
+    {
+      "dataset": "betpawa-live-mw",
+      "name": "betPawa MW",
+      "classification": "UNRESOLVED",
+      "rows": [
+        {
+          "vector": "V1",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No authorized pre-takeoff capture joined to 200 verified revealed rounds."
+        },
+        {
+          "vector": "V4",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No authorized round-object capture across 200 rounds. No 10 Hz polling performed."
+        },
+        {
+          "vector": "V5",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No same-clock WS arrival and DOM render capture across 200 rounds."
+        },
+        {
+          "vector": "V2",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 500 verified consecutive round seed export."
+        },
+        {
+          "vector": "V3",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 1,000 verified round seed export; no bets placed."
+        },
+        {
+          "vector": "V6",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 1,000 verified seed sample or authorized generator specification. No live seed search."
+        },
+        {
+          "vector": "V7",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No explicitly authorized paired live/demo export. No sibling-host enumeration."
+        },
+        {
+          "vector": "V8",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No same-clock signal/render capture or server acceptance measurements. No cashout actions."
+        }
+      ]
+    },
+    {
+      "dataset": "betpawa-live-cg",
+      "name": "betPawa CG",
+      "classification": "UNRESOLVED",
+      "rows": [
+        {
+          "vector": "V1",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No authorized pre-takeoff capture joined to 200 verified revealed rounds."
+        },
+        {
+          "vector": "V4",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No authorized round-object capture across 200 rounds. No 10 Hz polling performed."
+        },
+        {
+          "vector": "V5",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No same-clock WS arrival and DOM render capture across 200 rounds."
+        },
+        {
+          "vector": "V2",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 500 verified consecutive round seed export."
+        },
+        {
+          "vector": "V3",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 1,000 verified round seed export; no bets placed."
+        },
+        {
+          "vector": "V6",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 1,000 verified seed sample or authorized generator specification. No live seed search."
+        },
+        {
+          "vector": "V7",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No explicitly authorized paired live/demo export. No sibling-host enumeration."
+        },
+        {
+          "vector": "V8",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No same-clock signal/render capture or server acceptance measurements. No cashout actions."
+        }
+      ]
+    },
+    {
+      "dataset": "betpawa-live-ke",
+      "name": "betPawa KE",
+      "classification": "UNRESOLVED",
+      "rows": [
+        {
+          "vector": "V1",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No authorized pre-takeoff capture joined to 200 verified revealed rounds."
+        },
+        {
+          "vector": "V4",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No authorized round-object capture across 200 rounds. No 10 Hz polling performed."
+        },
+        {
+          "vector": "V5",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No same-clock WS arrival and DOM render capture across 200 rounds."
+        },
+        {
+          "vector": "V2",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 500 verified consecutive round seed export."
+        },
+        {
+          "vector": "V3",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 1,000 verified round seed export; no bets placed."
+        },
+        {
+          "vector": "V6",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 1,000 verified seed sample or authorized generator specification. No live seed search."
+        },
+        {
+          "vector": "V7",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No explicitly authorized paired live/demo export. No sibling-host enumeration."
+        },
+        {
+          "vector": "V8",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No same-clock signal/render capture or server acceptance measurements. No cashout actions."
+        }
+      ]
+    },
+    {
+      "dataset": "betpawa-live-gh",
+      "name": "betPawa GH",
+      "classification": "UNRESOLVED",
+      "rows": [
+        {
+          "vector": "V1",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No authorized pre-takeoff capture joined to 200 verified revealed rounds."
+        },
+        {
+          "vector": "V4",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No authorized round-object capture across 200 rounds. No 10 Hz polling performed."
+        },
+        {
+          "vector": "V5",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No same-clock WS arrival and DOM render capture across 200 rounds."
+        },
+        {
+          "vector": "V2",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 500 verified consecutive round seed export."
+        },
+        {
+          "vector": "V3",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 1,000 verified round seed export; no bets placed."
+        },
+        {
+          "vector": "V6",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 1,000 verified seed sample or authorized generator specification. No live seed search."
+        },
+        {
+          "vector": "V7",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No explicitly authorized paired live/demo export. No sibling-host enumeration."
+        },
+        {
+          "vector": "V8",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No same-clock signal/render capture or server acceptance measurements. No cashout actions."
+        }
+      ]
+    },
+    {
+      "dataset": "betpawa-live-tz",
+      "name": "betPawa TZ",
+      "classification": "UNRESOLVED",
+      "rows": [
+        {
+          "vector": "V1",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No authorized pre-takeoff capture joined to 200 verified revealed rounds."
+        },
+        {
+          "vector": "V4",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No authorized round-object capture across 200 rounds. No 10 Hz polling performed."
+        },
+        {
+          "vector": "V5",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No same-clock WS arrival and DOM render capture across 200 rounds."
+        },
+        {
+          "vector": "V2",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 500 verified consecutive round seed export."
+        },
+        {
+          "vector": "V3",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 1,000 verified round seed export; no bets placed."
+        },
+        {
+          "vector": "V6",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 1,000 verified seed sample or authorized generator specification. No live seed search."
+        },
+        {
+          "vector": "V7",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No explicitly authorized paired live/demo export. No sibling-host enumeration."
+        },
+        {
+          "vector": "V8",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No same-clock signal/render capture or server acceptance measurements. No cashout actions."
+        }
+      ]
+    },
+    {
+      "dataset": "betpawa-demo",
+      "name": "Spribe demo \u00b7 isolated",
+      "classification": "UNRESOLVED",
+      "rows": [
+        {
+          "vector": "V1",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No authorized pre-takeoff capture joined to 200 verified revealed rounds."
+        },
+        {
+          "vector": "V4",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No authorized round-object capture across 200 rounds. No 10 Hz polling performed."
+        },
+        {
+          "vector": "V5",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No same-clock WS arrival and DOM render capture across 200 rounds."
+        },
+        {
+          "vector": "V2",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 500 verified consecutive round seed export."
+        },
+        {
+          "vector": "V3",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 1,000 verified round seed export; no bets placed."
+        },
+        {
+          "vector": "V6",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No 1,000 verified seed sample or authorized generator specification. No live seed search."
+        },
+        {
+          "vector": "V7",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No explicitly authorized paired live/demo export. No sibling-host enumeration."
+        },
+        {
+          "vector": "V8",
+          "verdict": "UNTESTED",
+          "samples": 0,
+          "reason": "No same-clock signal/render capture or server acceptance measurements. No cashout actions."
+        }
+      ]
+    }
+  ]
+}
