@@ -25,8 +25,8 @@ export function DataProvider({children}:{children:ReactNode}){
    if(!user){setState({...empty,loading:false,error:authError && authError.name!=='AuthSessionMissingError'?'Authentication service unreachable':''});return}
    const {data:members,error:memberError}=await db.from('tenant_members').select('tenant_id').eq('user_id',user.id).limit(1);
    if(memberError)throw memberError;
-   const tenant=z.array(z.object({tenant_id:z.string()})).parse(members)[0]?.tenant_id??null;
-   if(!tenant){setState({...empty,email:user.email??null,loading:false});return}
+   let tenant=z.array(z.object({tenant_id:z.string()})).parse(members)[0]?.tenant_id??null;
+   if(!tenant){const {data:created,error}=await db.rpc('bootstrap_tenant',{tenant_name:'My Aviator workspace'});if(error)throw error;tenant=z.string().uuid().parse(created)}
    const [rounds,operators,providers,runs,backtests,flags,verified,total,sessions,bets,audit]=await Promise.all([
     db.from('rounds').select('*').eq('tenant_id',tenant).order('round_ts',{ascending:false}).limit(120),
     db.from('operators').select('*').eq('tenant_id',tenant).order('created_at'),

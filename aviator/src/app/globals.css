@@ -21,3 +21,12 @@
 .connection-card .tier-card-title { flex-wrap: wrap; }
 
 .panel > p { margin: 0 20px 16px; }
+
+.simple-form { padding: 0 20px 20px; max-width: 900px; }
+.simple-form > p { margin: 14px 0 0; }
+.setup-check { display: flex; gap: 12px; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.result-number { display: block; font: 42px/1.4 monospace; color: var(--primary); }
+.advanced-nav { margin: 12px 0; }
+.advanced-nav > summary { background: transparent; padding: 12px; color: #a1acad; }
+.advanced-nav .nav-item { padding-top: 10px; padding-bottom: 10px; }
+@media(max-width:760px){ .advanced-nav > summary {font-size:8px;padding:10px 2px;} .setup-check {flex-wrap:wrap;} }
