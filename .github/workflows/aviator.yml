@@ -33,6 +33,8 @@ jobs:
           name: playwright-report
           path: aviator/playwright-report
   verifier:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -42,6 +44,17 @@ jobs:
       - run: cargo test --manifest-path aviator/crates/verifier/Cargo.toml
       - run: cargo install wasm-pack --locked
       - run: wasm-pack build aviator/crates/verifier --target web --out-dir "$GITHUB_WORKSPACE/aviator/public/wasm"
+      - name: Commit reproducible WASM build to the active Arena branch
+        if: github.event_name == 'push' && github.ref == 'refs/heads/arena/dda7d30b-stx-agent'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f aviator/public/wasm/*.wasm aviator/public/wasm/*.js aviator/public/wasm/*.ts aviator/public/wasm/package.json
+          git add aviator/crates/verifier/Cargo.lock
+          if ! git diff --cached --quiet; then
+            git commit -m "build(aviator): commit tested Rust WASM verifier"
+            git push origin HEAD:arena/dda7d30b-stx-agent
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: verifier-wasm

@@ -27,3 +27,5 @@ aviator/crates/verifier/target/
 .vercel/
 
 *.tsbuildinfo
+
+.cache/
