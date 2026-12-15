@@ -46,7 +46,9 @@ origin and approved previews. Default email confirmation remains enabled.
 
 ## Database
 
-Apply numbered migrations to dev first using the Supabase SQL editor or linked CLI:
+Migration filenames retain the actual timestamp versions recorded in development,
+followed by the sequential 001–008 identifiers. This avoids CLI history drift.
+Apply migrations to a fresh dev project first using the SQL editor or linked CLI:
 
 ```sh
 supabase link --project-ref YOUR_DEV_REF
