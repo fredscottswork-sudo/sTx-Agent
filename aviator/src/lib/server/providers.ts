@@ -5,7 +5,7 @@ const urls={openai:'https://api.openai.com/v1',anthropic:'https://api.anthropic.
 export function providerTestRequest(provider:ProviderConfig,key:string){
  const base=provider.kind==='compatible'?provider.base_url:urls[provider.kind];
  if(!base)throw new Error('Missing compatible base URL');
- const url=new URL(`${base.replace(/\/$/,'')}/models`);
+ const url=new URL(`${base.replace(/\/$/,'')}/${provider.kind==='openrouter'?'auth/key':'models'}`);
  if(url.protocol!=='https:'||url.username||url.password||url.port&&url.port!=='443')throw new Error('Invalid HTTPS provider endpoint');
  if(provider.kind==='compatible'&&!(process.env.PROVIDER_ALLOWED_HOSTS??'').split(',').filter(Boolean).includes(url.hostname))throw new Error('Compatible endpoint is not server-allowlisted');
  const headers:Record<string,string>={accept:'application/json'};

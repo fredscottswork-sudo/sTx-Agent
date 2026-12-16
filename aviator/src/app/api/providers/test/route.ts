@@ -11,6 +11,7 @@ export async function POST(req:Request){
  const body=z.object({provider_id:z.string().uuid()}).safeParse(await req.json().catch(()=>null));if(!body.success)return Response.json({error:'Invalid request'},{status:400});
  const {data,error}=await db.from('providers').select('id,tenant_id,kind,base_url,model').eq('id',body.data.provider_id).single();
  const parsed=providerSchema.safeParse(data);if(error||!parsed.success)return Response.json({error:'Provider not found'},{status:404});
+ const {error:quota}=await db.rpc('reserve_connection_request',{t:parsed.data.tenant_id});if(quota)return Response.json({error:'Provider check limit reached. Retry later.'},{status:429});
  const serviceKey=process.env.SUPABASE_SERVICE_ROLE_KEY,url=process.env.NEXT_PUBLIC_SUPABASE_URL;
  if(!serviceKey||!url)return Response.json({error:'Provider test worker not configured'},{status:503});
  const worker=createClient(url,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}});
@@ -20,6 +21,6 @@ export async function POST(req:Request){
  const request=providerTestRequest(parsed.data,secret);const response=await fetch(request.url,{headers:request.headers,signal:AbortSignal.timeout(8000),redirect:'error',cache:'no-store'});
  await response.body?.cancel();
  await worker.from('audit_log').insert({tenant_id:parsed.data.tenant_id,event:'PROVIDER_KEY_TEST',details:{provider_id:parsed.data.id,status:response.status}});
- return Response.json(response.ok?{ok:true}:{error:`Provider returned HTTP ${response.status}`},{status:response.ok?200:502});
+ return Response.json(response.ok?{ok:true}:{error:`Provider returned HTTP ${response.status}`},{status:response.ok?200:502,headers:{'cache-control':'no-store'}});
  }catch{return Response.json({error:'Provider connection failed or endpoint not allowlisted'},{status:502})}
 }
