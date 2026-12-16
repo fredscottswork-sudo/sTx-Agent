@@ -12,6 +12,6 @@ test('guest can review a local export without uploading it or enabling live pred
 });
 test('local review rejects credentials and duplicate round identities',async({page})=>{
  await page.goto('/review');const input=page.getByLabel('Or paste completed-round JSON');
- await input.fill(JSON.stringify([{round_no:'r',crash:2,token:'TEST_ONLY_REJECTED'}]));await page.getByRole('button',{name:'Review completed rounds'}).click();await expect(page.locator('main').getByRole('alert')).toContainText('documented fields');
- await input.fill(JSON.stringify([{round_no:'r',crash:2},{round_no:'r',crash:3}]));await page.getByRole('button',{name:'Review completed rounds'}).click();await expect(page.locator('main').getByRole('alert')).toContainText('Duplicate');
+ await input.fill(JSON.stringify([{round_no:'r',crash:2,token:'TEST_ONLY_REJECTED'}]));await page.getByRole('button',{name:'Review completed rounds'}).click();await expect(page.getByRole('alert').filter({hasText:'documented fields'})).toBeVisible();
+ await input.fill(JSON.stringify([{round_no:'r',crash:2},{round_no:'r',crash:3}]));await page.getByRole('button',{name:'Review completed rounds'}).click();await expect(page.getByRole('alert').filter({hasText:'Duplicate'})).toBeVisible();
 });
