@@ -1,0 +1,36 @@
+name: Aviator offline backtest
+on:
+  workflow_dispatch:
+    inputs:
+      tenant_id:
+        description: Tenant UUID (must own the operator)
+        required: true
+        type: string
+      operator_id:
+        description: Operator UUID with at least 30,000 verified rounds
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: aviator-backtest-${{ inputs.tenant_id }}
+  cancel-in-progress: false
+jobs:
+  backtest:
+    if: github.ref == 'refs/heads/arena/dda7d30b-stx-agent'
+    environment: aviator-dev
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r aviator/modelling/requirements.txt
+      - name: Verify, evaluate and persist the run
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          TENANT: ${{ inputs.tenant_id }}
+          OPERATOR: ${{ inputs.operator_id }}
+        run: python aviator/modelling/pipeline.py --tenant "$TENANT" --operator "$OPERATOR"

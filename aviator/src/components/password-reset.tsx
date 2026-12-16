@@ -1,0 +1,7 @@
+'use client';
+import {useState} from 'react';
+import Link from 'next/link';
+import {useData} from '@/lib/data';
+import {browserDb} from '@/lib/supabase/browser';
+import {Panel,ActionButton,PageHeading} from './common';
+export function PasswordReset(){const d=useData(),[password,setPassword]=useState(''),[confirmation,setConfirmation]=useState(''),[done,setDone]=useState(false);return <><PageHeading eyebrow="ACCOUNT ACCESS" title="Choose your password" description="Set a private password for your own login."/><Panel title="New password">{d.email?<>{done?<p>Password saved. <Link href="/setup">Continue to setup →</Link></p>:<div className="simple-form"><label>New password<input type="password" autoComplete="new-password" value={password} onChange={e=>setPassword(e.target.value)}/></label><label>Confirm password<input type="password" autoComplete="new-password" value={confirmation} onChange={e=>setConfirmation(e.target.value)}/></label><ActionButton action={async()=>{if(password.length<12)throw new Error('Use at least 12 characters.');if(password!==confirmation)throw new Error('The passwords do not match.');const {error}=await browserDb()!.auth.updateUser({password});if(error)throw new Error('Could not save your password. Request a new reset link.');setPassword('');setConfirmation('');setDone(true)}}>Save password</ActionButton></div>}</>:<p>Open the newest password-reset email in this browser first. <Link href="/auth/help">Request a new link →</Link></p>}</Panel></>}

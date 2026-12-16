@@ -1,0 +1,13 @@
+import {describe,it,expect} from 'vitest';
+import {pipelineReadiness,type PipelineInput} from '../src/lib/connections/readiness';
+import {providerTestRequest} from '../src/lib/server/providers';
+const now=1000000;
+const input:PipelineInput={hasKey:true,hasProvider:true,site:'https://www.betpawa.ug/casino/game/3187',enabled:true,leaseUntil:null,lastSeenAt:null,observed:0,verified:0,now};
+describe('actual connection readiness',()=>{
+ it('does not treat saved keys and links as a live feed',()=>{const state=pipelineReadiness(input);expect(state.worker).toBe(false);expect(state.receiving).toBe(false);expect(state.integrationMissing).toBe(true);expect(state.rows.find(r=>r.label==='AI API key')?.state).toBe('SAVED');expect(state.rows.find(r=>r.label==='Live collector')?.state).toBe('OFFLINE');expect(state.rows.find(r=>r.label==='Game integration')?.state).toBe('NOT IMPLEMENTED');expect(state.rows.find(r=>r.label==='Received / verified rounds')?.state).toBe('0 / 0')});
+ it('requires a lease, recent actual receipt and nonzero observations for data receipt',()=>{const base={...input,site:'https://example.com/rounds'};expect(pipelineReadiness({...base,leaseUntil:new Date(now+10000).toISOString()}).receiving).toBe(false);expect(pipelineReadiness({...base,leaseUntil:new Date(now+10000).toISOString(),lastSeenAt:new Date(now-1000).toISOString(),observed:1}).receiving).toBe(true)});
+ it('reports paused, missing, stale and future-dated telemetry without claiming live',()=>{for(const change of [{enabled:false},{site:null},{leaseUntil:new Date(now-1).toISOString()},{lastSeenAt:new Date(now-50000).toISOString()},{lastSeenAt:new Date(now+61000).toISOString()}])expect(pipelineReadiness({...input,site:'https://example.com/rounds',leaseUntil:new Date(now+10000).toISOString(),lastSeenAt:new Date(now-1000).toISOString(),observed:1,...change}).receiving).toBe(false)});
+ it('a worker heartbeat does not imply the betPawa integration is implemented',()=>expect(pipelineReadiness({...input,leaseUntil:new Date(now+10000).toISOString()}).integrationMissing).toBe(true));
+ it('unknown key metadata is not shown as a missing key and prompts no replacement',()=>expect(pipelineReadiness({...input,hasKey:null}).rows.find(r=>r.label==='AI API key')?.state).toBe('CHECK UNAVAILABLE'));
+ it('the OpenRouter key test calls the authenticated key endpoint, not the public model catalog',()=>{const request=providerTestRequest({id:'11111111-1111-4111-8111-111111111111',tenant_id:'22222222-2222-4222-8222-222222222222',kind:'openrouter',base_url:null,model:'openrouter/free'},'TEST_ONLY_KEY');expect(request.url.href).toBe('https://openrouter.ai/api/v1/auth/key');expect(request.headers.authorization).toBe('Bearer TEST_ONLY_KEY')});
+});

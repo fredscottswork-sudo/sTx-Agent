@@ -1,0 +1,16 @@
+{
+  "name": "aviator-verifier",
+  "type": "module",
+  "version": "0.1.0",
+  "license": "LicenseRef-Proprietary",
+  "files": [
+    "aviator_verifier_bg.wasm",
+    "aviator_verifier.js",
+    "aviator_verifier.d.ts"
+  ],
+  "main": "aviator_verifier.js",
+  "types": "aviator_verifier.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

@@ -89,3 +89,10 @@ python -m compileall -q src tests
 ```
 
 Unit/integration tests use temporary workspaces, fake model responses, and local HTTP servers; they do not make hosted-model requests. GitHub Actions is configured for Linux and Windows on Python 3.11 and 3.12. Termux/Android is documented as a target but is not available as a hosted CI runner here, so compatibility there still needs a real-device run.
+
+## Aviator intelligence terminal
+
+The independently deployable Next.js 15 application is in [`aviator/`](aviator/README.md).
+It preserves the STX Python agent above. See its [architecture](aviator/ARCHITECTURE.md),
+[deployment runbook](aviator/DEPLOY.md), and [acceptance ledger](aviator/ACCEPTANCE.md)
+for verified implementation and release gates.

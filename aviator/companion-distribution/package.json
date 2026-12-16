@@ -1,0 +1,16 @@
+{
+  "name": "stx-local-aviator-companion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "start": "node --import tsx worker/companion/index.ts",
+    "browser:install": "playwright-core install chromium"
+  },
+  "dependencies": {
+    "playwright-core": "1.66.0",
+    "tsx": "4.23.16",
+    "zod": "4.6.7"
+  }
+}

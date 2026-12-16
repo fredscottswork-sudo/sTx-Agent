@@ -1,0 +1,89 @@
+name: Aviator CI
+on:
+  push:
+    paths: ['aviator/**', '.github/workflows/aviator.yml']
+  pull_request:
+    paths: ['aviator/**', '.github/workflows/aviator.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: aviator
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: aviator/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run typecheck
+      - name: Check reproducible desktop companion download
+        run: python3 scripts/package-companion.py --check
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: aviator/playwright-report
+  verifier:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - run: cargo test --manifest-path aviator/crates/verifier/Cargo.toml
+      - run: cargo install wasm-pack --locked
+      - run: wasm-pack build aviator/crates/verifier --target web --out-dir "$GITHUB_WORKSPACE/aviator/public/wasm"
+      - name: Commit reproducible WASM build to the active Arena branch
+        if: github.event_name == 'push' && github.ref == 'refs/heads/arena/dda7d30b-stx-agent'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f aviator/public/wasm/*.wasm aviator/public/wasm/*.js aviator/public/wasm/*.ts aviator/public/wasm/package.json
+          git add aviator/crates/verifier/Cargo.lock
+          if ! git diff --cached --quiet; then
+            git commit -m "build(aviator): commit tested Rust WASM verifier"
+            git push origin HEAD:arena/dda7d30b-stx-agent
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verifier-wasm
+          path: aviator/public/wasm
+  modelling:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r aviator/modelling/requirements.txt
+      - run: python -m unittest discover -s aviator/modelling -p 'test_*.py' -v
+  public-source:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[public-source]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    defaults:
+      run:
+        working-directory: aviator
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: aviator/package-lock.json
+      - run: npm ci
+      - name: Validate complete public provider data without fixtures or AI
+        run: npx tsx worker/check-public-lab.ts

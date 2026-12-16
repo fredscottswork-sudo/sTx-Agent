@@ -14,3 +14,22 @@ htmlcov/
 # Local configuration and run data (the example config is tracked).
 stx.config.toml
 .stx/
+
+# Aviator local build / credentials / datasets
+node_modules/
+.next/
+.env*
+!.env.example
+playwright-report/
+test-results/
+aviator/data/
+aviator/crates/verifier/target/
+.vercel/
+
+*.tsbuildinfo
+
+.cache/
+
+# Local companion sessions / paper exports must never enter Git
+.companion/
+aviator-local-paper-record*.json
