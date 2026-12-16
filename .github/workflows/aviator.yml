@@ -69,7 +69,7 @@ jobs:
       - run: pip install -r aviator/modelling/requirements.txt
       - run: python -m unittest discover -s aviator/modelling -p 'test_*.py' -v
   public-source:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[public-source]'))
     runs-on: ubuntu-latest
     timeout-minutes: 3
     defaults:
