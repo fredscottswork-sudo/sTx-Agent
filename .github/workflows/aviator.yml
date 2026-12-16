@@ -68,3 +68,20 @@ jobs:
           python-version: '3.12'
       - run: pip install -r aviator/modelling/requirements.txt
       - run: python -m unittest discover -s aviator/modelling -p 'test_*.py' -v
+  public-source:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    defaults:
+      run:
+        working-directory: aviator
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: aviator/package-lock.json
+      - run: npm ci
+      - name: Validate complete public provider data without fixtures or AI
+        run: npx tsx worker/check-public-lab.ts
