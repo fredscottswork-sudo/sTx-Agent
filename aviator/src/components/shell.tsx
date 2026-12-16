@@ -6,7 +6,7 @@ import {Activity,ArrowUpRight,AudioLines,Blocks,ChartNoAxesCombined,ChevronRight
 import {displayLogin} from '@/lib/auth/private-login';
 import {useData} from '@/lib/data';
 export const routes=[{path:'/dashboard',name:'Overview',icon:ChartNoAxesCombined,key:'1'},{path:'/engine',name:'Prediction engine',icon:Blocks,key:'2'},{path:'/agents',name:'AI orchestration',icon:Workflow,key:'3'},{path:'/keys',name:'Provider keys',icon:KeyRound,key:'4'},{path:'/backtest',name:'Backtesting',icon:FlaskConical,key:'5'},{path:'/operators',name:'Operators',icon:Radio,key:'6'},{path:'/settings',name:'Settings',icon:Settings2,key:'7'}];
-const primaryRoutes=[{path:'/test',name:'Live view',icon:Radio},{path:'/setup',name:'Setup',icon:Settings2}];
+const primaryRoutes=[{path:'/lab',name:'No-AI test lab',icon:FlaskConical},{path:'/test',name:'Live view',icon:Radio},{path:'/setup',name:'Setup',icon:Settings2}];
 export function Shell({children}:{children:ReactNode}){
  const [ready,setReady]=useState(false);const path=usePathname(),router=useRouter(),data=useData();const current=[...primaryRoutes,...routes].find(r=>r.path===path)??primaryRoutes[0];
  useEffect(()=>{const handler=(e:KeyboardEvent)=>{if(e.altKey){const route=routes.find(r=>r.key===e.key);if(route){e.preventDefault();router.push(route.path)}}};window.addEventListener('keydown',handler);setReady(true);return()=>window.removeEventListener('keydown',handler)},[router]);
