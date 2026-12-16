@@ -1,3 +1,4 @@
+import {isFreshTimestamp} from '@/lib/models/freshness';
 import {z} from 'zod';
 import {serverDb} from '@/lib/supabase/server';
 import {artifactSchema,inferResidual} from '@/lib/models/inference';
@@ -10,13 +11,13 @@ export async function GET(req:Request){
  if(error)return Response.json({error:'Round history unavailable'},{status:503});
  const history=[...(rows??[])].reverse().map(r=>Number(r.crash_verified));const fallback=()=>Response.json({forecast:baseline(history,operator.variant==='studio'?.96:.97),reason:'No eligible, fresh validated residual model; baseline active.'},{headers:{'cache-control':'no-store'}});
  const {data:models}=await db.from('models').select('artifact_path,git_sha,created_at').eq('tenant_id',operator.tenant_id).eq('enabled',true).eq('operator_id',op.data).order('created_at',{ascending:false}).limit(1);
- const candidate=models?.[0];if(!rows?.[0]||Date.now()-Date.parse(rows[0].round_ts)>120000||Date.parse(rows[0].round_ts)>Date.now()+60000)return fallback();
- if(!candidate?.artifact_path||history.length<128||Date.now()-Date.parse(candidate.created_at)>7*86400000)return fallback();
+ const candidate=models?.[0];if(!rows?.[0]||!isFreshTimestamp(rows[0].round_ts,120000))return fallback();
+ if(!candidate?.artifact_path||history.length<128||!isFreshTimestamp(candidate.created_at,7*86400000))return fallback();
  // Private storage is read with the caller's JWT/RLS, never a public artifact URL.
  const {data:blob}=await db.storage.from('model-artifacts').download(candidate.artifact_path);if(!blob||blob.size>262144)return fallback();
  try{
   const artifact=artifactSchema.parse(JSON.parse(await blob.text()));
-  if(artifact.operator_id!==op.data||artifact.tenant_id!==operator.tenant_id||artifact.variant!==operator.variant||artifact.git_sha!==candidate.git_sha||Date.now()-Date.parse(artifact.evaluated_through)>7*86400000||Date.parse(rows?.[0]?.round_ts??'')<=Date.parse(artifact.evaluated_through))return fallback();
+  if(artifact.operator_id!==op.data||artifact.tenant_id!==operator.tenant_id||artifact.variant!==operator.variant||artifact.git_sha!==candidate.git_sha||!isFreshTimestamp(artifact.evaluated_through,7*86400000)||Date.parse(rows?.[0]?.round_ts??'')<=Date.parse(artifact.evaluated_through))return fallback();
   return Response.json({forecast:inferResidual(artifact,history),reason:'Independent holdout gate passed.'},{headers:{'cache-control':'no-store'}});
  }catch{return fallback()}
 }

@@ -42,3 +42,5 @@
 .pipeline-step > div { max-width: 70%; min-width: 0; }
 .pipeline-step p { margin-top: 5px; line-height: 1.6; }
 @media(max-width:760px) { .definition-list > .pipeline-step { flex-wrap: wrap; } .pipeline-step > div { max-width: 100%; } }
+/* Local export review: bounded editor; never allow pasted JSON to widen the page. */
+textarea{display:block;width:100%;max-width:100%;resize:vertical;margin-top:8px;padding:10px;border:1px solid #3a4541;border-radius:5px;background:#101719;color:#d1dbd3;font:11px/1.7 monospace}textarea:focus-visible{outline:2px solid var(--primary);outline-offset:4px}.simple-form code{overflow-wrap:anywhere}

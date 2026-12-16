@@ -24,3 +24,17 @@ No authorized live betPawa iframe/round protocol or authenticated collection rec
 ## Checks
 
 162 unit tests, 64 desktop/mobile browser checks, TypeScript, ESLint and production build passed locally. Existing browser checks cover guests and fixture flows, not a successful real betPawa round stream or private user session. The key-check path is covered as an authenticated request specification, not a live provider success claim. Deployment/remote checks are recorded in the PR comment after execution.
+
+## Follow-up: research, local data path and freshness fixes
+
+See [the primary-source investigation](operator-discovery/RESEARCH-2026-12-15.md).
+The public Uganda game listing is corroborated; its live iframe/protocol is not.
+`/review` now provides a local completed-round JSON analysis path without a key,
+worker or upload. It does not add trusted training data, enable a model or replace
+continuous collection. Cached model forecasts now expire on the browser, require
+live receipt, and fall back to baseline after feed loss. API model/round evidence
+rejects missing, malformed, stale and excessively future timestamps.
+
+Follow-up local validation: 171 unit tests and 68 desktop/mobile browser checks
+passed, together with typecheck, lint and production build. The new review checks
+use explicitly synthetic fixtures; they are not operator round captures.
