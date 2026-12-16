@@ -38,3 +38,21 @@ rejects missing, malformed, stale and excessively future timestamps.
 Follow-up local validation: 171 unit tests and 68 desktop/mobile browser checks
 passed, together with typecheck, lint and production build. The new review checks
 use explicitly synthetic fixtures; they are not operator round captures.
+
+## No-AI public source: configured and actual table loaded
+
+See [the keyless lab implementation and receipt](KEYLESS-TEST-LAB.md).
+`/lab` now independently loads Stake Engine's pinned Paperclip Balance v5 VERYLOW
+published distribution, validates all 11,501 table events against the catalogue,
+shows ten payout-threshold probabilities and scores 1,000 public-example-seed
+nonces. A production server render returned the complete report, table SHA-256
+and zero AI / zero live rounds. GitHub's opt-in real-source check also succeeded
+(run 49785472007). This replaces no operator connection and is not an Aviator
+round feed, live calibration result or demonstrated improvement.
+
+The lab needs no AI, game-data key, account, database or durable collector. AI
+agents remain separate optional tools. Initial source checks failed before a
+successful response; failures remain visible and return no fabricated fallback.
+Current local validation: 182 unit tests; 72 desktop/mobile browser tests; lint,
+typecheck and production build. Browser tests mock the contract; real provider
+receipt is recorded separately, rather than inferred from those tests.
