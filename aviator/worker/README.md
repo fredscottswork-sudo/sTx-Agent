@@ -117,3 +117,10 @@ handshakes and bridged browser sockets. Browser sockets are bounded to four open
 and eight attempts/minute, with no access-control evasion. Health persists the
 next eligible attempt. Anonymous history needs an inspected history-only selector
 recipe; the live betPawa profile deliberately has none yet.
+
+## Local normal-browser companion (separate from this worker)
+
+For user-owned desktop login/capture, see [the local companion scope](../../docs/LOCAL-COMPANION.md)
+and `/companion`. It does not weaken the hosted public-browser restrictions.
+The actual betPawa protocol and a validated adaptive range predictor are still
+not implemented by that generic capture build.

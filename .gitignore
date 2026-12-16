@@ -29,3 +29,7 @@ aviator/crates/verifier/target/
 *.tsbuildinfo
 
 .cache/
+
+# Local companion sessions / paper exports must never enter Git
+.companion/
+aviator-local-paper-record*.json
