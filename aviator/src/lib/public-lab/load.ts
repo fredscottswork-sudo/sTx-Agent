@@ -21,3 +21,8 @@ export async function loadPublicLab(read:typeof publicFetch=publicFetch,now=Date
  })().catch(error=>{retryAfter=now+(error instanceof CollectorAccessError?error.cooldownMs:60000);throw error}).finally(()=>{inflight=null});
  return inflight;
 }
+
+export function publicLabError(error:unknown){
+ const known=['CATALOGUE_INVALID','MODE_UNSUPPORTED','MODE_NOT_FOUND','TABLE_INCOMPLETE','TABLE_INVALID','WEIGHT_RANGE_MISMATCH','UPSTREAM_COOLDOWN','CATALOGUE_UNAVAILABLE','TABLE_UNAVAILABLE'];
+ return error instanceof CollectorAccessError?`UPSTREAM_HTTP_${error.status}`:error instanceof Error&&known.includes(error.message)?error.message:'SOURCE_UNAVAILABLE_OR_SCHEMA_INVALID';
+}
