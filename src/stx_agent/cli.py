@@ -128,6 +128,13 @@ def _build_parser() -> argparse.ArgumentParser:
     audit_parser.add_argument("--json", action="store_true", dest="json_output", help="emit a versioned JSON report")
     audit_parser.add_argument("--strict", action="store_true", help="return a nonzero status for warnings as well as critical findings")
 
+    monitor_parser = commands.add_parser("monitor", help="watch the inbox for important unread email (Gmail API, credentials from environment)")
+    monitor_parser.add_argument("action", choices=["once", "run"], help="'once' checks a single time; 'run' polls until stopped")
+    _common_workspace(monitor_parser)
+    monitor_parser.add_argument("--interval", type=int, default=300, help="seconds between checks for 'run' (30–86400, default 300)")
+    monitor_parser.add_argument("--query", help="Gmail search query (default: is:important is:unread in:inbox)")
+    monitor_parser.add_argument("--webhook-url", default=os.environ.get("STX_MONITOR_WEBHOOK_URL"), help="POST each new alert as JSON to this https URL (or STX_MONITOR_WEBHOOK_URL)")
+
     run_parser = commands.add_parser("run", help="run an engineering task with the configured model")
     run_parser.add_argument("task", nargs="+", help="task instruction")
     _common_workspace(run_parser)
@@ -314,6 +321,20 @@ def _run_task(args: argparse.Namespace) -> int:
     return 0
 
 
+def _run_monitor(args: argparse.Namespace) -> int:
+    from .monitor import build_gmail_service
+
+    if not 30 <= args.interval <= 86_400:
+        raise ConfigError("--interval must be from 30 to 86400 seconds.")
+    workspace = Workspace(args.workspace)
+    service = build_gmail_service(workspace.root, query=args.query, webhook_url=args.webhook_url)
+    if args.action == "once":
+        alerts = service.poll_once()
+        print(json.dumps({"new_alerts": len(alerts), "alerts": alerts}, indent=2, ensure_ascii=False))
+        return 0
+    return service.run_forever(args.interval)
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
@@ -334,6 +355,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _run_audit(args)
         if args.command == "run":
             return _run_task(args)
+        if args.command == "monitor":
+            return _run_monitor(args)
         parser.error(f"Unknown command: {args.command}")
     except KeyboardInterrupt:
         print("Interrupted.", file=sys.stderr)

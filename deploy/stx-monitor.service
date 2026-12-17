@@ -1,0 +1,24 @@
+# systemd unit for the STX inbox monitor. Install as a user or system service.
+# Put secrets in /etc/stx-monitor.env (chmod 600), not in this file:
+#   GMAIL_CLIENT_ID=...
+#   GMAIL_CLIENT_SECRET=...
+#   GMAIL_REFRESH_TOKEN=...
+#   STX_MONITOR_WEBHOOK_URL=https://...   (optional)
+[Unit]
+Description=STX inbox monitor (important unread email)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/stx-agent
+EnvironmentFile=/etc/stx-monitor.env
+ExecStart=/opt/stx-agent/.venv/bin/stx monitor run --workspace /opt/stx-agent --interval 300
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/stx-agent/.stx
+
+[Install]
+WantedBy=multi-user.target
